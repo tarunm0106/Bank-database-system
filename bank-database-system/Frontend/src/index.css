@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0e2e;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0e2e; }
+::-webkit-scrollbar-thumb { background: #2d3580; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+/* ── Glass Card ── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(10, 14, 46, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Gold Gradient Button ── */
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0a0e2e;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+
+/* ── Navy Button ── */
+.btn-navy {
+  background: rgba(30, 37, 99, 0.8);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-navy:hover {
+  background: rgba(58, 71, 212, 0.4);
+  border-color: #f59e0b;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+/* ── Table Styles ── */
+.table-row-hover:hover {
+  background: rgba(245, 158, 11, 0.04);
+  transition: background 0.15s ease;
+}
+
+/* ── Input Styles ── */
+.form-input {
+  background: rgba(10, 14, 46, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.form-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+.form-input::placeholder { color: #64748b; }
+
+/* ── Modal Overlay ── */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ── Animations ── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in       { animation: fadeIn 0.3s ease; }
+.animate-fade-in-down  { animation: fadeInDown 0.3s ease; }
+.animate-slide-in      { animation: slideInRight 0.35s ease; }
+.animate-spin-slow     { animation: spin 1s linear infinite; }
+
+/* ── Stat Card Gradient Borders ── */
+.card-gradient-blue {
+  background: linear-gradient(135deg, rgba(30, 37, 99, 0.6), rgba(10, 14, 46, 0.8));
+  border: 1px solid rgba(97, 121, 243, 0.3);
+}
+.card-gradient-gold {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(10, 14, 46, 0.8));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.card-gradient-green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(10, 14, 46, 0.8));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.card-gradient-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(10, 14, 46, 0.8));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* ── Sidebar Active Link ── */
+.nav-link-active {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), transparent);
+  border-left: 3px solid #f59e0b;
+  color: #f59e0b;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+}
